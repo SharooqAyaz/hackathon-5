@@ -1,0 +1,59 @@
+# ============================================================
+# FlowForge Customer Success FTE — Requirements
+# Stage 1 (Incubation) + Stage 2 (Production)
+# ============================================================
+
+# ── Core AI ────────────────────────────────────────────────
+anthropic>=0.40.0                # Stage 1 prototype (Claude)
+openai>=1.58.1                   # Stage 2 production (OpenAI Agents SDK)
+openai-agents>=0.0.11            # Stage 2 Custom Agent framework
+
+# ── Web Framework ──────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.28.0
+python-multipart>=0.0.20         # Form data parsing
+jinja2>=3.1.5                    # Web form templates
+
+# ── Database ───────────────────────────────────────────────
+asyncpg>=0.30.0                  # Async PostgreSQL driver
+psycopg2-binary>=2.9.10          # Sync PostgreSQL (Alembic migrations)
+alembic>=1.14.0                  # Database migrations
+pgvector>=0.3.6                  # Vector similarity search
+
+# ── Message Queue ──────────────────────────────────────────
+aiokafka>=0.11.0                 # Async Kafka consumer/producer
+kafka-python>=2.0.2              # Kafka admin utilities
+
+# ── Gmail Integration ──────────────────────────────────────
+google-auth>=2.37.0
+google-auth-oauthlib>=1.2.1
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.154.0
+
+# ── WhatsApp (Twilio) ──────────────────────────────────────
+twilio>=9.3.8
+
+# ── MCP Server ─────────────────────────────────────────────
+mcp>=1.2.0
+
+# ── Data Validation ────────────────────────────────────────
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+# ── Utilities ──────────────────────────────────────────────
+python-dotenv>=1.0.1
+structlog>=24.4.0                # Structured logging
+tenacity>=9.0.0                  # Retry logic with backoff
+python-jose[cryptography]>=3.3.0 # JWT tokens for API auth
+passlib[bcrypt]>=1.7.4           # Password hashing
+
+# ── Testing ────────────────────────────────────────────────
+pytest>=8.3.4
+pytest-asyncio>=0.25.0
+pytest-cov>=6.0.0
+httpx>=0.28.0                    # FastAPI test client
+
+# ── Dev Tooling ────────────────────────────────────────────
+black>=24.10.0
+ruff>=0.8.6

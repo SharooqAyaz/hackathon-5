@@ -1,0 +1,152 @@
+version: "3.9"
+
+# ============================================================
+# FlowForge Customer Success FTE — Local Dev Stack
+#
+# Services:
+#   postgres   — CRM database (PostgreSQL 16 + pgvector)
+#   kafka      — Message broker (Kafka 3.x via KRaft)
+#   api        — FastAPI application
+#   worker     — Kafka consumer worker
+#   metrics    — Metrics aggregation worker
+# ============================================================
+
+services:
+
+  # ── PostgreSQL + pgvector ────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: flowforge-postgres
+    environment:
+      POSTGRES_DB:       flowforge_crm
+      POSTGRES_USER:     flowforge
+      POSTGRES_PASSWORD: flowforge_dev_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowforge -d flowforge_crm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Kafka (KRaft mode — no Zookeeper) ───────────────────
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: flowforge-kafka
+    environment:
+      KAFKA_NODE_ID:                         1
+      KAFKA_PROCESS_ROLES:                   broker,controller
+      KAFKA_LISTENERS:                       PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS:            PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS:       1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES:      CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_LOG_DIRS:                        /var/lib/kafka/data
+      CLUSTER_ID:                            flowforge-dev-cluster-001
+    ports:
+      - "9092:9092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # ── Kafka topic init ─────────────────────────────────────
+  kafka-init:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: flowforge-kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    command: >
+      bash -c "
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic flowforge.tickets.inbound   --partitions 4 --replication-factor 1 &&
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic flowforge.tickets.resolved  --partitions 4 --replication-factor 1 &&
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic flowforge.tickets.escalated --partitions 4 --replication-factor 1 &&
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic flowforge.tickets.dlq       --partitions 1 --replication-factor 1 &&
+        echo 'Kafka topics created.'
+      "
+    restart: "no"
+
+  # ── FastAPI Application ──────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flowforge-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL:            postgresql://flowforge:flowforge_dev_pw@postgres:5432/flowforge_crm
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      ENVIRONMENT:             development
+      API_HOST:                0.0.0.0
+      API_PORT:                "8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./credentials:/app/credentials:ro   # Gmail OAuth tokens (dev only)
+      - ./web-form:/app/web-form:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Kafka Consumer Worker ────────────────────────────────
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flowforge-worker
+    command: ["python", "-m", "workers.message_processor"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    env_file: .env
+    environment:
+      DATABASE_URL:            postgresql://flowforge:flowforge_dev_pw@postgres:5432/flowforge_crm
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      WORKER_CONCURRENCY:      "5"
+    restart: unless-stopped
+
+  # ── Metrics Collector ────────────────────────────────────
+  metrics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flowforge-metrics
+    command: ["python", "-m", "workers.metrics_collector"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    env_file: .env
+    environment:
+      DATABASE_URL:            postgresql://flowforge:flowforge_dev_pw@postgres:5432/flowforge_crm
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    restart: unless-stopped
+
+
+# ── Named volumes ────────────────────────────────────────────
+volumes:
+  postgres_data:
+  kafka_data:

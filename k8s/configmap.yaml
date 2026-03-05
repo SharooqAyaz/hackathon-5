@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flowforge-config
+  namespace: flowforge
+data:
+  ENVIRONMENT:             "production"
+  API_HOST:                "0.0.0.0"
+  API_PORT:                "8000"
+  KAFKA_TOPIC_INBOUND:     "flowforge.tickets.inbound"
+  KAFKA_TOPIC_RESOLVED:    "flowforge.tickets.resolved"
+  KAFKA_TOPIC_ESCALATED:   "flowforge.tickets.escalated"
+  KAFKA_TOPIC_DLQ:         "flowforge.tickets.dlq"
+  KAFKA_CONSUMER_GROUP:    "flowforge-fte-workers"
+  WORKER_CONCURRENCY:      "10"
+  AGENT_MODEL:             "gpt-4o-mini"
+  LOG_LEVEL:               "info"

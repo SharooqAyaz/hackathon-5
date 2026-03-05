@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupportAI — 24/7 AI Customer Success</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:      #2563eb;
+      --blue-d:    #1d4ed8;
+      --blue-l:    #eff6ff;
+      --indigo:    #4f46e5;
+      --indigo-d:  #1e1b4b;
+      --green:     #16a34a;
+      --red:       #dc2626;
+      --gray-0:    #f9fafb;
+      --gray-1:    #f3f4f6;
+      --gray-3:    #d1d5db;
+      --gray-5:    #6b7280;
+      --gray-6:    #4b5563;
+      --gray-9:    #111827;
+      --white:     #ffffff;
+      --radius:    12px;
+      --shadow:    0 4px 32px rgba(0,0,0,.10);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,.15);
+    }
+
+    html { scroll-behavior: auto; } /* smooth slows native momentum scroll */
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      background: var(--white);
+      color: var(--gray-9);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,.07);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateZ(0); /* own compositor layer for blur */
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-logo-text {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--gray-9);
+      letter-spacing: -.02em;
+    }
+    .nav-logo-text span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--gray-6);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: background .15s !important;
+    }
+    .nav-cta:hover { background: var(--blue-d) !important; color: var(--white) !important; }
+
+    @media (max-width: 640px) {
+      .nav-links li:not(:last-child) { display: none; }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 40%, #1d4ed8 100%);
+    }
+
+    /* Subtle animated mesh gradient */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(99,102,241,.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(37,99,235,.2) 0%, transparent 60%);
+      animation: pulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { opacity: .6; }
+      to   { opacity: 1; }
+    }
+
+    /* Grid dots overlay */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #a5b4fc;
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .3; }
+    }
+
+    .hero-heading {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-heading .accent {
+      background: linear-gradient(90deg, #60a5fa, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+    @media (max-width: 768px) { .hero-sub { margin: 0 auto 36px; } }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 768px) { .hero-badges { justify-content: center; } }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #e2e8f0;
+      font-size: .8rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--indigo-d);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.35); }
+    .hero-cta svg { flex-shrink: 0; }
+
+    /* ── Hero right — Live chat card ──────────────────────── */
+    .chat-preview {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 20px;
+    }
+    .chat-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #818cf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .chat-info { flex: 1; }
+    .chat-name { font-size: .9rem; font-weight: 700; color: var(--white); }
+    .chat-status {
+      font-size: .75rem;
+      color: #4ade80;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chat-status::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .chat-messages { display: flex; flex-direction: column; gap: 12px; }
+
+    .msg {
+      display: flex;
+      gap: 8px;
+      max-width: 88%;
+    }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .msg.user .msg-bubble {
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: var(--white);
+      border-radius: 18px 18px 4px 18px;
+    }
+    .msg-bubble {
+      background: rgba(255,255,255,.12);
+      color: #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 18px 18px 18px 4px;
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+    .msg-time {
+      font-size: .7rem;
+      color: #64748b;
+      align-self: flex-end;
+      white-space: nowrap;
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,.08);
+      border-radius: 18px 18px 18px 4px;
+      width: fit-content;
+    }
+    .typing-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      animation: typingDot 1.2s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: .2s; }
+    .typing-dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes typingDot {
+      0%,60%,100% { transform: translateY(0); opacity: .4; }
+      30%          { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* ── STATS STRIP ─────────────────────────────────────────── */
+    .stats-strip {
+      background: var(--gray-0);
+      border-top: 1px solid var(--gray-1);
+      border-bottom: 1px solid var(--gray-1);
+      padding: 40px 24px;
+    }
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+    @media (max-width: 600px) { .stats-inner { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--gray-5);
+      font-weight: 500;
+    }
+
+    /* ── FEATURES ─────────────────────────────────────────────── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 96px 24px;
+    }
+
+    .section-eyebrow {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--gray-9);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-5);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) and (min-width: 641px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .feature-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-1);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+    }
+    .feature-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+      border-color: #bfdbfe;
+    }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .fi-blue   { background: #eff6ff; }
+    .fi-indigo { background: #eef2ff; }
+    .fi-green  { background: #f0fdf4; }
+    .fi-orange { background: #fff7ed; }
+    .fi-pink   { background: #fdf2f8; }
+    .fi-teal   { background: #f0fdfa; }
+
+    .feature-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gray-9);
+      margin-bottom: 8px;
+    }
+    .feature-desc {
+      font-size: .9rem;
+      color: var(--gray-5);
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS ────────────────────────────────────────── */
+    .how-section {
+      background: var(--gray-0);
+      border-top: 1px solid var(--gray-1);
+      border-bottom: 1px solid var(--gray-1);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      position: relative;
+    }
+    @media (max-width: 640px) { .steps-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* connector line between steps */
+    .steps-grid::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--indigo));
+      opacity: .25;
+    }
+    @media (max-width: 640px) { .steps-grid::before { display: none; } }
+
+    .step { text-align: center; position: relative; }
+    .step-num {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 6px 20px rgba(37,99,235,.35);
+    }
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-9);
+      margin-bottom: 8px;
+    }
+    .step-desc { font-size: .875rem; color: var(--gray-5); line-height: 1.6; }
+
+    /* ── SUPPORT FORM SECTION ─────────────────────────────────── */
+    .form-section {
+      background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 60%, #1d4ed8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .form-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .form-section .section { position: relative; z-index: 1; }
+    .form-section .section-eyebrow { color: #a5b4fc; }
+    .form-section .section-title { color: var(--white); }
+    .form-section .section-sub { color: #94a3b8; }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .form-wrap { grid-template-columns: 1fr; gap: 48px; } }
+
+    .form-left { }
+    .form-left .section-sub { margin-bottom: 32px; }
+
+    .contact-channels { display: flex; flex-direction: column; gap: 14px; }
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #cbd5e1;
+      font-size: .9rem;
+    }
+    .channel-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Form card */
+    .form-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.4);
+    }
+    .form-card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gray-9);
+      margin-bottom: 4px;
+    }
+    .form-card-sub {
+      font-size: .875rem;
+      color: var(--gray-5);
+      margin-bottom: 28px;
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gray-6);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .field label .req { color: var(--red); margin-left: 2px; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--gray-3);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: .9375rem;
+      color: var(--gray-9);
+      transition: border-color .15s, box-shadow .15s;
+      background: var(--gray-0);
+      outline: none;
+      font-family: inherit;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+      background: var(--white);
+    }
+    .field textarea { resize: vertical; min-height: 120px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 460px) { .row { grid-template-columns: 1fr; } }
+
+    .error-msg {
+      color: var(--red);
+      font-size: .78rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea { border-color: var(--red); }
+    .field.has-error .error-msg { display: block; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s, box-shadow .15s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      box-shadow: 0 4px 16px rgba(37,99,235,.4);
+    }
+    .submit-btn:hover:not(:disabled) { opacity: .92; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,.45); }
+    .submit-btn:active:not(:disabled) { transform: scale(.99); }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner { display: block; }
+    .submit-btn.loading .btn-text { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .banner {
+      display: none;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+    .banner.success {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      color: #15803d;
+    }
+    .banner.error {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: var(--red);
+    }
+    .banner.show { display: block; }
+    .banner strong { display: block; margin-bottom: 4px; }
+    .ticket-ref {
+      display: inline-block;
+      background: #dcfce7;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: monospace;
+      font-size: .85rem;
+      margin-top: 6px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: var(--indigo-d);
+      color: #94a3b8;
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .footer-brand .nav-logo-text { color: var(--white); }
+    .footer-brand p {
+      margin-top: 10px;
+      font-size: .875rem;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+    .footer-links h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 14px;
+    }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a {
+      font-size: .875rem;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8125rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-bottom a { color: #60a5fa; text-decoration: none; }
+
+    /* ── SCROLL REVEAL ───────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .7s cubic-bezier(.25,.46,.45,.94),
+                  transform .7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-48px);
+      transition: opacity .7s cubic-bezier(.25,.46,.45,.94),
+                  transform .7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(48px);
+      transition: opacity .7s cubic-bezier(.25,.46,.45,.94),
+                  transform .7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .18s; }
+    .d3 { transition-delay: .28s; }
+    .d4 { transition-delay: .38s; }
+    .d5 { transition-delay: .48s; }
+    .d6 { transition-delay: .58s; }
+
+    /* ── HERO ENTRANCE ──────────────────────────────────────── */
+    .hero-eyebrow  { animation: heroIn .7s cubic-bezier(.22,1,.36,1) .1s  both; }
+    .hero-heading  { animation: heroIn .9s cubic-bezier(.22,1,.36,1) .25s both; }
+    .hero-sub      { animation: heroIn .7s cubic-bezier(.22,1,.36,1) .45s both; }
+    .hero-badges   { animation: heroIn .7s cubic-bezier(.22,1,.36,1) .6s  both; }
+    .hero-cta      { animation: heroIn .7s cubic-bezier(.22,1,.36,1) .75s both; }
+    .hero-right    { animation: heroIn .9s cubic-bezier(.22,1,.36,1) .55s both; }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FLOATING ORBS ──────────────────────────────────────── */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      /* NO filter:blur — blur causes repaint on every scroll frame.
+         Use a larger soft radial-gradient instead: zero cost on scroll. */
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(99,102,241,.22) 0%, rgba(99,102,241,.06) 50%, transparent 75%);
+      top: -160px; left: -160px;
+      animation: orbFloat1 22s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,.18) 0%, rgba(37,99,235,.05) 50%, transparent 75%);
+      bottom: -160px; right: -120px;
+      animation: orbFloat2 28s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(167,139,250,.15) 0%, transparent 70%);
+      top: 40%; left: 48%;
+      animation: orbFloat3 18s ease-in-out infinite;
+    }
+    /* translate-only keyframes — no scale, avoids layout recalc */
+    @keyframes orbFloat1 {
+      0%,100% { transform: translate(0,0); }
+      33%     { transform: translate(50px,-40px); }
+      66%     { transform: translate(-30px,55px); }
+    }
+    @keyframes orbFloat2 {
+      0%,100% { transform: translate(0,0); }
+      40%     { transform: translate(-60px,35px); }
+      75%     { transform: translate(40px,-25px); }
+    }
+    @keyframes orbFloat3 {
+      0%,100% { transform: translate(0,0); }
+      50%     { transform: translate(-40px,-50px); }
+    }
+
+    /* ── FLOATING PARTICLES ─────────────────────────────────── */
+    .hero-particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.55);
+      will-change: transform;
+      animation: particleRise linear infinite;
+    }
+    /* translate-only, no rotate — much cheaper on GPU */
+    @keyframes particleRise {
+      0%   { transform: translateY(110vh); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: .5; }
+      100% { transform: translateY(-60px); opacity: 0; }
+    }
+
+    /* ── FEATURE CARD SHIMMER ───────────────────────────────── */
+    .feature-card { position: relative; overflow: hidden; }
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37,99,235,.07), transparent);
+      transition: left .55s ease;
+      pointer-events: none;
+    }
+    .feature-card:hover::after { left: 170%; }
+
+    /* ── FEATURE ICON BOUNCE ────────────────────────────────── */
+    .feature-card:hover .feature-icon {
+      animation: iconBounce .45s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes iconBounce {
+      0%   { transform: translateY(0); }
+      45%  { transform: translateY(-7px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* ── STEP PULSE RING ────────────────────────────────────── */
+    .step-num { position: relative; }
+    .step-num::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,99,235,.5);
+      animation: ringPulse 2.4s ease-out infinite;
+    }
+    @keyframes ringPulse {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.6); }
+    }
+    .step:nth-child(2) .step-num::after { animation-delay: .8s; }
+    .step:nth-child(3) .step-num::after { animation-delay: 1.6s; }
+
+    /* ── STAT POP ───────────────────────────────────────────── */
+    @keyframes statPop {
+      0%   { transform: scale(.8);   opacity: 0; }
+      70%  { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1);    opacity: 1; }
+    }
+    .stat-value.pop { animation: statPop .55s cubic-bezier(.22,1,.36,1) both; }
+
+    /* ── CHAT MESSAGES STAGGER ──────────────────────────────── */
+    @keyframes msgSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FORM CARD GLOW ON FOCUS ────────────────────────────── */
+    .form-card {
+      transition: box-shadow .35s;
+    }
+    .form-card:focus-within {
+      box-shadow: 0 32px 80px rgba(0,0,0,.4), 0 0 0 3px rgba(37,99,235,.25);
+    }
+
+    /* ── GRADIENT BORDER ANIMATE ON NAV CTA ─────────────────── */
+    .nav-cta {
+      background-size: 200% 200%;
+      background-image: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 50%, var(--blue) 100%);
+      transition: background-position .4s, box-shadow .15s !important;
+    }
+    .nav-cta:hover {
+      background-position: right center !important;
+      box-shadow: 0 4px 16px rgba(37,99,235,.4);
+    }
+
+    /* ── SUBMIT BTN RIPPLE ──────────────────────────────────── */
+    .submit-btn { position: relative; overflow: hidden; }
+    .submit-btn .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.3);
+      transform: scale(0);
+      animation: ripple .6s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* ── PERFORMANCE: containment + off-screen rendering ─────── */
+    .hero { contain: layout style; }
+    .stats-strip, #features, .how-section, .form-section, footer {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 500px;
+    }
+
+    /* ── PERFORMANCE: respect user motion preference ─────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+        <path d="M6 16L12 10L18 16L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 22L12 16L18 22L24 16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Support<span>AI</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#support">Docs</a></li>
+    <li><a href="#support" class="nav-cta">Get Support</a></li>
+  </ul>
+</nav>
+
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <!-- Floating orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <!-- Particles (JS-generated) -->
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-inner">
+
+    <!-- Left: copy -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">Now live — AI-powered support</div>
+      <h1 class="hero-heading">
+        Your 24/7 AI<br>
+        Customer Success<br>
+        <span class="accent">FTE is here.</span>
+      </h1>
+      <p class="hero-sub">
+        SupportAI's agent resolves tickets instantly across
+        WhatsApp, email, and web — no queue, no wait, no burnout.
+      </p>
+
+      <div class="hero-badges">
+        <span class="badge"><span class="badge-dot"></span>AI online now</span>
+        <span class="badge">Under 2 min response</span>
+        <span class="badge">Multi-channel</span>
+        <span class="badge">Auto-escalation</span>
+      </div>
+
+      <a class="hero-cta" href="#support">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Contact Support
+      </a>
+    </div>
+
+    <!-- Right: live chat preview -->
+    <div class="hero-right">
+      <div class="chat-preview">
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-info">
+            <div class="chat-name">SupportAI Agent</div>
+            <div class="chat-status">Online — responding now</div>
+          </div>
+        </div>
+
+        <div class="chat-messages">
+          <div class="msg user">
+            <div class="msg-bubble">Hi, my CSV export isn't working. I'm on the Growth plan.</div>
+            <div class="msg-time">2m ago</div>
+          </div>
+          <div class="msg">
+            <div class="msg-bubble">
+              Hi! I can help with that right away. CSV export on Growth requires
+              <strong>Export Permissions</strong> enabled in Settings → Team → Roles.
+              Can you check if that's toggled on?
+            </div>
+            <div class="msg-time">just now</div>
+          </div>
+          <div class="msg user">
+            <div class="msg-bubble">Found it — that fixed it! Thank you!</div>
+          </div>
+          <div class="msg">
+            <div class="typing-indicator">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── STATS STRIP ─────────────────────────────────────────── -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="reveal d1">
+      <div class="stat-value" data-stat>&lt;2 min</div>
+      <div class="stat-label">Avg. first response</div>
+    </div>
+    <div class="reveal d2">
+      <div class="stat-value" data-stat>94%</div>
+      <div class="stat-label">AI resolution rate</div>
+    </div>
+    <div class="reveal d3">
+      <div class="stat-value" data-stat>24/7</div>
+      <div class="stat-label">Always available</div>
+    </div>
+    <div class="reveal d4">
+      <div class="stat-value" data-stat>3 ch.</div>
+      <div class="stat-label">WhatsApp · Email · Web</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── FEATURES ───────────────────────────────────────────── -->
+<section id="features">
+  <div class="section">
+    <div class="section-eyebrow reveal">Why SupportAI</div>
+    <h2 class="section-title reveal d1">Everything your support<br>team wishes it had.</h2>
+    <p class="section-sub reveal d2">Built on Claude — the world's most capable AI — with deep CRM integrations out of the box.</p>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal d1">
+        <div class="feature-icon fi-blue">⚡</div>
+        <div class="feature-title">Instant AI Replies</div>
+        <div class="feature-desc">Responds to every customer message in seconds, any time of day — no queue, no SLA breach.</div>
+      </div>
+
+      <div class="feature-card reveal d2">
+        <div class="feature-icon fi-indigo">🌐</div>
+        <div class="feature-title">Multi-Channel Intake</div>
+        <div class="feature-desc">Handles tickets from WhatsApp, Gmail, and web forms in a single unified pipeline.</div>
+      </div>
+
+      <div class="feature-card reveal d3">
+        <div class="feature-icon fi-green">🧠</div>
+        <div class="feature-title">Knowledge Base Search</div>
+        <div class="feature-desc">Searches your product docs with vector similarity to give accurate, context-aware answers.</div>
+      </div>
+
+      <div class="feature-card reveal d4">
+        <div class="feature-icon fi-orange">🚨</div>
+        <div class="feature-title">Smart Escalation</div>
+        <div class="feature-desc">Automatically escalates billing disputes, churning Enterprise accounts, and complex bugs to human agents.</div>
+      </div>
+
+      <div class="feature-card reveal d5">
+        <div class="feature-icon fi-pink">💾</div>
+        <div class="feature-title">CRM Memory</div>
+        <div class="feature-desc">Remembers every customer interaction, plan, and conversation history for personalised support.</div>
+      </div>
+
+      <div class="feature-card reveal d6">
+        <div class="feature-icon fi-teal">📊</div>
+        <div class="feature-title">Live Metrics</div>
+        <div class="feature-desc">Real-time dashboard for CSAT, resolution rate, escalation volume, and response times.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── HOW IT WORKS ────────────────────────────────────────── -->
+<section class="how-section" id="how">
+  <div class="section">
+    <div class="section-eyebrow reveal">The process</div>
+    <h2 class="section-title reveal d1">From message to resolution<br>in three steps.</h2>
+    <p class="section-sub reveal d2">The AI agent handles the full support lifecycle — automatically.</p>
+
+    <div class="steps-grid">
+      <div class="step reveal d1">
+        <div class="step-num">1</div>
+        <div class="step-title">Customer sends a message</div>
+        <div class="step-desc">Via WhatsApp, email, or this web form — any channel, any time.</div>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-num">2</div>
+        <div class="step-title">AI reads & resolves</div>
+        <div class="step-desc">The agent searches the knowledge base, checks CRM history, and crafts a precise reply.</div>
+      </div>
+      <div class="step reveal d5">
+        <div class="step-num">3</div>
+        <div class="step-title">Resolved or escalated</div>
+        <div class="step-desc">Resolved tickets close automatically. Complex cases route to a human with full context.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SUPPORT FORM ────────────────────────────────────────── -->
+<section class="form-section" id="support">
+  <div class="section">
+    <div class="form-wrap">
+
+      <!-- Left: copy + channels -->
+      <div class="form-left reveal-left">
+        <div class="section-eyebrow">Get help now</div>
+        <h2 class="section-title">We're always on.<br>You should never wait.</h2>
+        <p class="section-sub">Send us a message below and the AI agent will reply within minutes. For urgent issues, reach us on WhatsApp.</p>
+
+        <div class="contact-channels">
+          <div class="channel-item">
+            <div class="channel-icon">💬</div>
+            <span>WhatsApp: <strong style="color:#e2e8f0">+1 415 523 8886</strong></span>
+          </div>
+          <div class="channel-item">
+            <div class="channel-icon">✉️</div>
+            <span>Email: <strong style="color:#e2e8f0">support@supportai.io</strong></span>
+          </div>
+          <div class="channel-item">
+            <div class="channel-icon">📖</div>
+            <span>Docs: <strong style="color:#e2e8f0">docs.supportai.io</strong></span>
+          </div>
+          <div class="channel-item">
+            <div class="channel-icon">🕐</div>
+            <span>Response time: <strong style="color:#4ade80">Under 2 minutes</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form card -->
+      <div class="form-right reveal-right d1">
+        <div class="form-card">
+          <div class="form-card-title">Submit a support ticket</div>
+          <div class="form-card-sub">Our AI agent will reply to your email shortly.</div>
+
+          <!-- Banners -->
+          <div class="banner success" id="successBanner">
+            <strong>Message received!</strong>
+            <span id="successText"></span>
+            <div>Ticket: <span class="ticket-ref" id="ticketRef"></span></div>
+          </div>
+          <div class="banner error" id="errorBanner">
+            <strong>Something went wrong</strong>
+            <span id="errorText">Please try again or email support@supportai.io</span>
+          </div>
+
+          <form id="supportForm" novalidate>
+
+            <div class="row">
+              <div class="field" id="field-name">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Sarah Mitchell" autocomplete="name" />
+                <div class="error-msg">Please enter your name.</div>
+              </div>
+              <div class="field" id="field-email">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="sarah@acme.com" autocomplete="email" />
+                <div class="error-msg">Enter a valid email.</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field" id="field-plan">
+                <label for="plan">Your Plan</label>
+                <select id="plan" name="plan">
+                  <option value="">Select plan…</option>
+                  <option value="Starter">Starter</option>
+                  <option value="Growth">Growth</option>
+                  <option value="Business">Business</option>
+                  <option value="Enterprise">Enterprise</option>
+                </select>
+              </div>
+              <div class="field" id="field-company">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" placeholder="Acme Corp" autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="field" id="field-subject">
+              <label for="subject">Subject <span class="req">*</span></label>
+              <input type="text" id="subject" name="subject" placeholder="e.g. CSV export not working" />
+              <div class="error-msg">Please enter a subject.</div>
+            </div>
+
+            <div class="field" id="field-message">
+              <label for="message">Message <span class="req">*</span></label>
+              <textarea id="message" name="message" placeholder="Describe your issue in detail. Include error messages, steps tried, and which feature is affected."></textarea>
+              <div class="error-msg">Please describe your issue (min 10 characters).</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <div class="spinner"></div>
+              <span class="btn-text">Send Message &rarr;</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#" style="text-decoration:none">
+          <div class="nav-logo-icon">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+              <path d="M6 16L12 10L18 16L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 22L12 16L18 22L24 16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+            </svg>
+          </div>
+          <span class="nav-logo-text">Support<span>AI</span></span>
+        </a>
+        <p>24/7 AI Customer Success platform — built for fast-moving SaaS teams.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#support">Contact us</a></li>
+          <li><a href="#">Status page</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 SupportAI Inc. All rights reserved.</span>
+      <span>Built with <a href="#">Claude AI</a> &middot; Hackathon 05</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ── JAVASCRIPT ──────────────────────────────────────────── -->
+<script>
+  // ── Config ────────────────────────────────────────────────
+  const API_BASE = (typeof FLOWFORGE_API_BASE !== 'undefined')
+    ? FLOWFORGE_API_BASE
+    : (window.location.origin || 'http://localhost:8000');
+
+  // ── DOM refs ──────────────────────────────────────────────
+  const form          = document.getElementById('supportForm');
+  const submitBtn     = document.getElementById('submitBtn');
+  const successBanner = document.getElementById('successBanner');
+  const errorBanner   = document.getElementById('errorBanner');
+  const successText   = document.getElementById('successText');
+  const ticketRef     = document.getElementById('ticketRef');
+  const errorText     = document.getElementById('errorText');
+
+  // ── Validation ────────────────────────────────────────────
+  function setError(fieldId, show) {
+    const el = document.getElementById('field-' + fieldId);
+    if (el) el.classList.toggle('has-error', show);
+  }
+
+  function validate() {
+    let ok = true;
+    const name    = form.name.value.trim();
+    const email   = form.email.value.trim();
+    const subject = form.subject.value.trim();
+    const message = form.message.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    setError('name',    !name);
+    setError('email',   !emailOk);
+    setError('subject', !subject);
+    setError('message', message.length < 10);
+
+    if (!name || !emailOk || !subject || message.length < 10) ok = false;
+    return ok;
+  }
+
+  // ── Submit ────────────────────────────────────────────────
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    successBanner.classList.remove('show');
+    errorBanner.classList.remove('show');
+    if (!validate()) return;
+
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    const payload = {
+      name:    form.name.value.trim(),
+      email:   form.email.value.trim(),
+      subject: form.subject.value.trim(),
+      message: form.message.value.trim(),
+      plan:    form.plan.value    || null,
+      company: form.company.value.trim() || null,
+    };
+
+    try {
+      const res  = await fetch(`${API_BASE}/support`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || data.message || 'Server error ' + res.status);
+
+      successText.textContent = data.message || "We'll reply to your email shortly.";
+      ticketRef.textContent   = data.ticket_id || '';
+      successBanner.classList.add('show');
+      form.reset();
+      document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+
+    } catch (err) {
+      errorText.textContent = err.message || 'Network error — please try again.';
+      errorBanner.classList.add('show');
+    } finally {
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+    }
+  });
+
+  // ── Clear errors on input ─────────────────────────────────
+  ['name','email','subject','message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => setError(id, false));
+  });
+
+  // ── Navbar scroll effect (passive + RAF-throttled) ────────
+  const nav = document.querySelector('nav');
+  let scrollRAF = false;
+  window.addEventListener('scroll', () => {
+    if (scrollRAF) return;
+    scrollRAF = true;
+    requestAnimationFrame(() => {
+      nav.style.boxShadow = window.scrollY > 10
+        ? '0 2px 20px rgba(0,0,0,.12)'
+        : 'none';
+      scrollRAF = false;
+    });
+  }, { passive: true });
+
+  // ── Scroll Reveal ─────────────────────────────────────────
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // pop stat values when their parent reveals
+        e.target.querySelectorAll('[data-stat]').forEach(s => {
+          s.classList.add('pop');
+        });
+        if (e.target.hasAttribute('data-stat')) e.target.classList.add('pop');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    revealObs.observe(el);
+  });
+
+  // ── Floating Particles — pause when hero off-screen ──────
+  const particleContainer = document.getElementById('heroParticles');
+  if (particleContainer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 2.5 + 1.5;
+      p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+10}s;animation-delay:${Math.random()*-18}s;opacity:${(Math.random()*.4+.1).toFixed(2)}`;
+      frag.appendChild(p);
+    }
+    particleContainer.appendChild(frag);
+
+    // Pause particle animations when hero is not visible
+    const heroEl = document.getElementById('home');
+    new IntersectionObserver(([e]) => {
+      particleContainer.style.animationPlayState = e.isIntersecting ? '' : 'paused';
+      particleContainer.querySelectorAll('.particle').forEach(p => {
+        p.style.animationPlayState = e.isIntersecting ? '' : 'paused';
+      });
+    }, { threshold: 0 }).observe(heroEl);
+  }
+
+  // ── Animated Chat Replay ──────────────────────────────────
+  const conversations = [
+    [
+      { user: true,  text: 'Hi, my CSV export isn\'t working. I\'m on the Growth plan.' },
+      { user: false, text: 'Hi! CSV export on Growth requires <strong>Export Permissions</strong> in Settings → Team → Roles. Is that toggled on?' },
+      { user: true,  text: 'Found it — that fixed it! Thank you!' },
+    ],
+    [
+      { user: true,  text: 'I can\'t connect my Slack integration. Getting auth error.' },
+      { user: false, text: 'That usually means the OAuth token expired. Go to Integrations → Slack → Reconnect and re-authorise the app.' },
+      { user: true,  text: 'Worked perfectly, thank you!' },
+    ],
+    [
+      { user: true,  text: 'How do I upgrade from Starter to Business?' },
+      { user: false, text: 'Head to Settings → Billing → Change Plan. The upgrade is instant and prorated to your billing cycle.' },
+      { user: true,  text: 'Done! Super fast support.' },
+    ],
+  ];
+
+  let convIdx = 0;
+  const chatMessages = document.querySelector('.chat-messages');
+
+  function renderChat(msgs, callback) {
+    chatMessages.innerHTML = '';
+    let i = 0;
+    function addNext() {
+      if (i >= msgs.length) { if (callback) setTimeout(callback, 3200); return; }
+      const m = msgs[i++];
+      const div = document.createElement('div');
+      div.className = 'msg' + (m.user ? ' user' : '');
+
+      if (!m.user && i === msgs.length) {
+        // show typing first
+        const typing = document.createElement('div');
+        typing.className = 'msg';
+        typing.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+        typing.style.animation = 'msgSlideIn .35s ease both';
+        chatMessages.appendChild(typing);
+        setTimeout(() => {
+          chatMessages.removeChild(typing);
+          div.innerHTML = `<div class="msg-bubble">${m.text}</div><div class="msg-time">just now</div>`;
+          div.style.animation = 'msgSlideIn .35s ease both';
+          chatMessages.appendChild(div);
+          setTimeout(addNext, 700);
+        }, 1500);
+        return;
+      }
+
+      const timeStr = m.user ? (i === 1 ? '2m ago' : 'just now') : 'just now';
+      div.innerHTML = `<div class="msg-bubble">${m.text}</div><div class="msg-time">${timeStr}</div>`;
+      div.style.animation = 'msgSlideIn .35s ease both';
+      chatMessages.appendChild(div);
+
+      // add typing indicator for bot responses
+      if (!m.user) { setTimeout(addNext, 900); return; }
+      setTimeout(addNext, m.user && i < msgs.length ? 1200 : 900);
+    }
+    setTimeout(addNext, 600);
+  }
+
+  function cycleChat() {
+    convIdx = (convIdx + 1) % conversations.length;
+    renderChat(conversations[convIdx], cycleChat);
+  }
+
+  // Start chat cycle after initial load
+  renderChat(conversations[0], cycleChat);
+
+  // ── Submit Button Ripple ──────────────────────────────────
+  document.getElementById('submitBtn').addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = this.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    this.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  });
+
+  // ── Active Nav Link on Scroll (reuses single observer) ───
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+</script>
+
+</body>
+</html>
